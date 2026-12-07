@@ -608,6 +608,22 @@ class MPUTests(unittest.TestCase, Common6502Tests):
         self.assertEqual(mpu.NEGATIVE, mpu.p & mpu.NEGATIVE)
         self.assertEqual(0, mpu.p & mpu.ZERO)
 
+    def test_lda_zp_ind_wraps_pointer_within_zero_page(self):
+        mpu = self._make_mpu()
+        mpu.pc = 0x1000
+        mpu.a = 0x00
+        # $1000 LDA ($FF)
+        # $00FF Vector low byte, high byte from $0000 (not $0100)
+        self._write(mpu.memory, 0x1000, (0xB2, 0xFF))
+        mpu.memory[0x00FF] = 0xCD
+        mpu.memory[0x0000] = 0xAB
+        mpu.memory[0x0100] = 0x12
+        mpu.memory[0xABCD] = 0x42
+        mpu.memory[0x12CD] = 0x99  # read if the pointer did not wrap
+        mpu.step()
+        self.assertEqual(0x1002, mpu.pc)
+        self.assertEqual(0x42, mpu.a)
+
     def test_lda_zp_ind_loads_a_sets_z_flag(self):
         mpu = self._make_mpu()
         mpu.a = 0x00
