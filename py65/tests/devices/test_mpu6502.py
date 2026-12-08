@@ -3050,6 +3050,20 @@ class Common6502Tests:
         self.assertEqual(mpu.ZERO, mpu.p & mpu.ZERO)
         self.assertEqual(0, mpu.p & mpu.NEGATIVE)
 
+    # LDA Absolute at the top of memory
+
+    def test_lda_abs_operand_wraps_around_top_of_memory(self):
+        mpu = self._make_mpu()
+        mpu.pc = 0xFFFE
+        mpu.a = 0x00
+        # $FFFE LDA $ABCD (high byte of the operand is at $0000)
+        self._write(mpu.memory, 0xFFFE, (0xAD, 0xCD))
+        mpu.memory[0x0000] = 0xAB
+        mpu.memory[0xABCD] = 0x42
+        mpu.step()
+        self.assertEqual(0x0001, mpu.pc)
+        self.assertEqual(0x42, mpu.a)
+
     # LDA Zero Page, X-Indexed
 
     def test_lda_zp_x_indexed_loads_a_sets_n_flag(self):
