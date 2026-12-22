@@ -6,6 +6,9 @@
 - Fixed a bug where the 65C02 did not clear the decimal flag on IRQ
   or NMI entry. Patch by Ayushman Bhattacharya.
 
+- Fixed the cycle count of the 65C02 `BRA` instruction: it now takes
+  3 cycles, or 4 cycles when the branch crosses a page boundary.
+
 ## 1.2.0 (2024-04-12)
 
 - Fixed a bug with character input that would cause characters to be

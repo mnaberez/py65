@@ -218,7 +218,7 @@ class MPU(mpu6502.MPU):
     def inst_0x7c(self):
         self.pc = self.WordAt(self.IndirectAbsXAddr())
 
-    @instruction(name="BRA", mode="rel", cycles=1, extracycles=1)
+    @instruction(name="BRA", mode="rel", cycles=2, extracycles=2)
     def inst_0x80(self):
         self.BranchRelAddr()
 
