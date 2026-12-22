@@ -1392,7 +1392,7 @@ class MPUTests(unittest.TestCase, Common6502Tests):
         self._write(mpu.memory, 0x0000, [0x80, 0x10])
         mpu.step()
         self.assertEqual(0x12, mpu.pc)
-        self.assertEqual(2, mpu.processorCycles)
+        self.assertEqual(3, mpu.processorCycles)
 
     def test_bra_backward(self):
         mpu = self._make_mpu()
@@ -1401,7 +1401,7 @@ class MPUTests(unittest.TestCase, Common6502Tests):
         mpu.pc = 0x0204
         mpu.step()
         self.assertEqual(0x1F6, mpu.pc)
-        self.assertEqual(3, mpu.processorCycles)  # Crossed boundry
+        self.assertEqual(4, mpu.processorCycles)  # Crossed boundry
 
     # WAI
 
